@@ -101,16 +101,9 @@ const WalletConnection = () => {
             const jwk = await arweave.wallets.generate();
             const address = await arweave.wallets.jwkToAddress(jwk);
 
-            // Create seed phrase (This is a simplified version - in production you'd want a more secure method)
-            const seedWords = [
-                'abandon', 'ability', 'able', 'about', 'above', 'absent',
-                'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'
-            ];
-
             setNewWalletData({
                 jwk,
                 address,
-                seedPhrase: seedWords.join(' ')
             });
 
             setShowMnemonicModal(true);
@@ -132,15 +125,6 @@ const WalletConnection = () => {
         a.download = `arweave-wallet-${Date.now()}.json`;
         a.click();
         window.URL.revokeObjectURL(url);
-    };
-
-    const copyToClipboard = async (text) => {
-        try {
-            await navigator.clipboard.writeText(text);
-            alert('Copied to clipboard!');
-        } catch (err) {
-            console.error('Failed to copy:', err);
-        }
     };
 
     const handleDisconnect = () => {
@@ -194,26 +178,8 @@ const WalletConnection = () => {
 
                             <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
                                 <p className="text-yellow-800 font-medium mb-2">
-                                    ⚠️ Important: Download your wallet file and store it securely. Never share your wallet file with anyone!
+                                    ⚠️ Important: Download your wallet key file (JWK) and store it securely. Never share your wallet file with anyone! This file is the only way to access your wallet.
                                 </p>
-                            </div>
-
-                            <div className="p-4 bg-gray-50 rounded">
-                                <div className="grid grid-cols-3 gap-2">
-                                    {newWalletData?.seedPhrase.split(' ').map((word, index) => (
-                                        <div key={index} className="flex items-center">
-                                            <span className="text-gray-500 mr-2">{index + 1}.</span>
-                                            <span className="font-mono">{word}</span>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <button
-                                    onClick={() => copyToClipboard(newWalletData?.seedPhrase)}
-                                    className="mt-4 text-sm text-blue-600 hover:text-blue-800"
-                                >
-                                    📋 Copy to clipboard
-                                </button>
                             </div>
 
                             <div>

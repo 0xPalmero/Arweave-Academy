@@ -13,10 +13,9 @@ module.exports = function (eleventyConfig) {
     return collectionApi.getFilteredByTag("posts");
   });
 
-  //filter url jadi rel
-  module.exports = function (eleventyConfig) {
-    eleventyConfig.addFilter("rel", (url) => url.replace(/^\//, ""));
-  };
+  // Filter url jadi rel
+  eleventyConfig.addFilter("rel", (url) => url.replace(/^\//, ""));
+
   return {
     dir: {
       input: "src",

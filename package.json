@@ -1,0 +1,13 @@
+{
+  "name": "arweave-academy",
+  "version": "1.0.0",
+  "description": "Arweave Academy - School of DumDum validation and testing",
+  "private": true,
+  "scripts": {
+    "test": "jest --verbose",
+    "test:coverage": "jest --coverage --verbose"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}

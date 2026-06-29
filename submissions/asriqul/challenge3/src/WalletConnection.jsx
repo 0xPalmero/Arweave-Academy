@@ -57,6 +57,11 @@ const WalletConnection = () => {
             input.onchange = async (e) => {
                 try {
                     const file = e.target.files[0];
+                    if (!file) {
+                        setError('No file selected');
+                        setLoading(false);
+                        return;
+                    }
                     const fileReader = new FileReader();
 
                     fileReader.onload = async (event) => {
@@ -71,23 +76,31 @@ const WalletConnection = () => {
                             // Get balance
                             await getBalance(address);
                         } catch (err) {
-                            setError('Invalid wallet file');
+                            setError('Invalid wallet file: ' + err.message);
                             console.error(err);
+                        } finally {
+                            setLoading(false);
                         }
+                    };
+
+                    fileReader.onerror = () => {
+                        setError('Failed to read the wallet file. Please try again.');
+                        console.error('FileReader error:', fileReader.error);
+                        setLoading(false);
                     };
 
                     fileReader.readAsText(file);
                 } catch (err) {
-                    setError('Error reading wallet file');
+                    setError('Error reading wallet file: ' + err.message);
                     console.error(err);
+                    setLoading(false);
                 }
             };
 
             input.click();
         } catch (err) {
             console.error('Error connecting wallet:', err);
-            setError(err.message);
-        } finally {
+            setError('Error connecting wallet: ' + err.message);
             setLoading(false);
         }
     };
@@ -140,6 +153,7 @@ const WalletConnection = () => {
             alert('Copied to clipboard!');
         } catch (err) {
             console.error('Failed to copy:', err);
+            setError('Failed to copy to clipboard. Please copy manually.');
         }
     };
 

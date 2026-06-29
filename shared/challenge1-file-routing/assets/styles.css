@@ -1,0 +1,99 @@
+/* Challenge 1 starter styles.
+ * Imports the shared reset/base from ../../utils/base.css patterns.
+ * Customise colours, fonts, and layout below.
+ */
+
+/* ── Reset & base ──────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ── Header / Nav ──────────────────────────────────────────────── */
+
+header {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ccc;
+}
+
+nav a.active {
+  text-decoration: underline;
+}
+
+/* ── Main ──────────────────────────────────────────────────────── */
+
+main {
+  padding: 2rem;
+  text-align: center;
+  min-height: calc(100vh - 160px);
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+
+footer {
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 10px 0;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  main {
+    padding: 1rem;
+  }
+}

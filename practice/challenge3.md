@@ -6,3 +6,5 @@ Build a simple web app that renders on the client and deploy it to Arweave.
 Because it fits Arweave’s permanent storage model, and AR.IO gateways can’t execute server-side code. Use CSR for interactive apps that change often.
 - **Tools**  
 Arx, Next.js, Nuxt, SvelteKit, etc.
+- **Shared utilities**  
+Import helpers from [`shared/challenge3-csr/src/arweave.js`](../shared/challenge3-csr/src/arweave.js) for Arweave client initialisation, wallet connection, balance queries, and address formatting instead of reimplementing them.

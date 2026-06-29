@@ -1,0 +1,17 @@
+{
+  "name": "challenge2-ssg-starter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve",
+    "deploy": "node ../../shared/utils/deploy-arweave.mjs _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  },
+  "dependencies": {
+    "@ardrive/turbo-sdk": "^1.19.2",
+    "mime-types": "^2.1.35"
+  }
+}

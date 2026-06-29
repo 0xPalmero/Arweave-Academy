@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+key.json
+wallet.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+_site/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Deployment artifacts
+deployment-id
